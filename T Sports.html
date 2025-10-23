@@ -1,0 +1,73 @@
+
+<!-- T Sports Player Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>T Sports - Cloud TV</title>
+    <style>
+        /* T Sports specific styles */
+        .player-section {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            background: linear-gradient(to bottom, #000000, #141414);
+        }
+        .flussonic-player {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>...</nav>
+
+    <!-- T Sports Channel Header -->
+    <div class="current-channel-bar">
+        <span class="current-channel-name">
+            <i class="fas fa-play-circle"></i> T Sports
+        </span>
+    </div>
+
+    <!-- T Sports Video Player -->
+    <div class="player-section">
+        <iframe id="flussonic-player-iframe" class="flussonic-player" 
+                src="http://172.19.178.49:18190/t_sports/embed.html?token=859a799d27cac281317a7ffac60f94e42cd09a36-5e9bc75cdbc2e59842c00796e3e82add-1761213634-1761202834&autoplay=false&mute=false"
+                allowfullscreen>
+        </iframe>
+    </div>
+
+    <!-- T Sports Info Section -->
+    <div class="channel-info">
+        <h1 class="channel-title">
+            <img src="http://172.19.178.178/tv/img/tsports.png" alt="T Sports">
+            T Sports
+        </h1>
+        <div class="channel-meta">
+            <span class="badge">Sports</span>
+            <button id="reportButton">Report Issue</button>
+            <a href="download.php?type=mobile&channelId=1757850182944" class="download-btn">
+                Download App
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // T Sports reporting functionality
+        document.getElementById('reportButton').addEventListener('click', function() {
+            // Report T Sports channel issues
+            fetch('report.php', {
+                method: 'POST',
+                body: JSON.stringify({
+                    channelId: '1757850182944',
+                    channelName: 'T Sports', 
+                    groupName: 'Sports'
+                })
+            });
+        });
+    </script>
+</body>
+</html>
